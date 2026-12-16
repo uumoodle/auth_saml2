@@ -266,10 +266,6 @@ return [
             'CNH',
             'Yuan Sìneach (far-thìreach)',
         ],
-        'CNX' => [
-            'CNX',
-            'Dolar an t-sluagh-bhanca Shìnich',
-        ],
         'CNY' => [
             'CN¥',
             'Yuan Sìneach',
@@ -1165,6 +1161,10 @@ return [
         'ZWD' => [
             'ZWD',
             'Dolar Sìombabuthach (1980–2008)',
+        ],
+        'ZWG' => [
+            'ZWG',
+            'Òr Sìombabuthach',
         ],
         'ZWL' => [
             'ZWL',

@@ -260,7 +260,7 @@ return [
         ],
         'CRC' => [
             'CRC',
-            'Costa Rica-i colon',
+            'Costa Rica-i colón',
         ],
         'CSD' => [
             'CSD',
@@ -1030,6 +1030,10 @@ return [
             'XCD',
             'kelet-karibi dollár',
         ],
+        'XCG' => [
+            'Cg.',
+            'karibi forint',
+        ],
         'XEU' => [
             'XEU',
             'európai pénznemegység',
@@ -1105,6 +1109,10 @@ return [
         'ZWD' => [
             'ZWD',
             'Zimbabwei dollár (1980–2008)',
+        ],
+        'ZWG' => [
+            'ZWG',
+            'zimbabwei arany',
         ],
         'ZWL' => [
             'ZWL',

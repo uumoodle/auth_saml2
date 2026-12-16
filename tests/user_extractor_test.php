@@ -25,7 +25,6 @@ namespace auth_saml2;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class user_extractor_test extends \advanced_testcase {
-
     /**
      * A helper function to create a custom profile field.
      *
@@ -284,7 +283,7 @@ final class user_extractor_test extends \advanced_testcase {
         $actualuser = user_extractor::get_user('idnumber', 'Some other value entirely', true);
         $this->assertFalse($actualuser);
 
-        if ($DB->get_dbfamily() === 'mysql') {
+        if (in_array($DB->get_dbfamily(), ['mysql', 'mssql'])) {
             // Should match with different case and without accent.
             $actualuser = user_extractor::get_user('idnumber', 'nb256a', true, false);
             $this->assertNotFalse($actualuser);
@@ -299,7 +298,9 @@ final class user_extractor_test extends \advanced_testcase {
             // Should not match by default (case sensitive = false).
             $actualuser = user_extractor::get_user('idnumber', 'nb256á');
             $this->assertFalse($actualuser);
+        }
 
+        if (!in_array($DB->get_dbfamily(), ['mysql', 'mssql'])) {
             // Should not match with different case and without accent.
             $actualuser = user_extractor::get_user('idnumber', 'nb256a', true, false);
             $this->assertFalse($actualuser);
@@ -330,5 +331,4 @@ final class user_extractor_test extends \advanced_testcase {
         $actual = user_extractor::get_user('profile_field_field2', 'User 1 Field 2');
         $this->assertFalse($actual);
     }
-
 }

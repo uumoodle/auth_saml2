@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'UserAssignedNames' => [],
     'Names' => [
         'AG' => 'Antigua and Barbuda',
         'BA' => 'Bosnia and Herzegovina',
@@ -12,7 +13,7 @@ return [
         'MF' => 'Saint Martin',
         'PM' => 'Saint-Pierre-et-Miquelon',
         'PS' => 'Palestinian territories',
-        'SH' => 'Saint Helena',
+        'SH' => 'Saint Helena, Ascension & Tristan da Cunha',
         'SJ' => 'Svalbard and Jan Mayen',
         'ST' => 'São Tomé and Príncipe',
         'TC' => 'Turks and Caicos Islands',

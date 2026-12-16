@@ -266,10 +266,6 @@ return [
             'CNH',
             'Çin yuanı (offshore)',
         ],
-        'CNX' => [
-            'CNX',
-            'Çin Halk Cumhuriyeti Merkez Bankası Doları',
-        ],
         'CNY' => [
             'CN¥',
             'Çin yuanı',
@@ -1078,6 +1074,10 @@ return [
             'EC$',
             'Doğu Karayip doları',
         ],
+        'XCG' => [
+            'Cg.',
+            'Karayip guldeni',
+        ],
         'XEU' => [
             'XEU',
             'Avrupa Para Birimi',
@@ -1153,6 +1153,10 @@ return [
         'ZWD' => [
             'ZWD',
             'Zimbabve Doları',
+        ],
+        'ZWG' => [
+            'ZWG',
+            'Zimbabve altını',
         ],
         'ZWL' => [
             'ZWL',

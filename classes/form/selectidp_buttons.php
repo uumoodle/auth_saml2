@@ -40,7 +40,6 @@ require_once("$CFG->libdir/formslib.php");
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class selectidp_buttons extends moodleform {
-
     /**
      * Definition
      */
@@ -53,13 +52,15 @@ class selectidp_buttons extends moodleform {
 
         $mform->addElement('hidden', 'wants', $wants);
         $mform->setType('wants', PARAM_URL);
-        $mform->addElement('checkbox', 'rememberidp' , '', get_string('rememberidp', 'auth_saml2'));
+        $mform->addElement('checkbox', 'rememberidp', '', get_string('rememberidp', 'auth_saml2'));
 
         foreach ($metadataentities as $idpentities) {
             if (isset($idpentities[$storedchoiceidp])) {
                 $storedchoiceidp = $idpentities[$storedchoiceidp];
-                $mform->addElement('html',
-                    $this->get_idpbutton($storedchoiceidp, $storedchoiceidp->name, $storedchoiceidp->logo, true));
+                $mform->addElement(
+                    'html',
+                    $this->get_idpbutton($storedchoiceidp, $storedchoiceidp->name, $storedchoiceidp->logo, true)
+                );
                 $mform->addElement('html', '<hr>');
                 unset($idpentities[$storedchoiceidp]);
             }
@@ -81,7 +82,12 @@ class selectidp_buttons extends moodleform {
      * @return string
      */
     private function get_idpbutton($idpentityid, $idpname, $logourl, $rememberedidp = false) {
-        $logo = !is_null($logourl) ? "<img src=\"{$logourl}\"> " : "";
+        $logo = '';
+        $logourl = is_null($logourl) ? '' : clean_param($logourl, PARAM_URL);
+        if ($logourl !== '') {
+            $logo = \html_writer::empty_tag('img', ['src' => $logourl]) . ' ';
+        }
+        $idpname = clean_param($idpname, PARAM_TEXT);
         $extraclasses = $rememberedidp ? "rememberedidp" : "";
         return <<<EOD
 <div class="fitem fitem_actionbuttons fitem_fsubmit ">
@@ -91,6 +97,4 @@ class selectidp_buttons extends moodleform {
 </div>
 EOD;
     }
-
 }
-

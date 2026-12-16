@@ -266,10 +266,6 @@ return [
             'CNH',
             'čínský jüan (offshore)',
         ],
-        'CNX' => [
-            'CNX',
-            'čínský dolar ČLB',
-        ],
         'CNY' => [
             'CN¥',
             'čínský jüan',
@@ -1078,6 +1074,10 @@ return [
             'EC$',
             'východokaribský dolar',
         ],
+        'XCG' => [
+            'Cg.',
+            'karibský gulden',
+        ],
         'XEU' => [
             'ECU',
             'evropská měnová jednotka',
@@ -1153,6 +1153,10 @@ return [
         'ZWD' => [
             'ZWD',
             'zimbabwský dolar (1980–2008)',
+        ],
+        'ZWG' => [
+            'ZWG',
+            'zimbabwský zlatý',
         ],
         'ZWL' => [
             'ZWL',

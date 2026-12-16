@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'UserAssignedNames' => [
+        'XK' => 'Koosofo',
+    ],
     'Names' => [
         'AD' => 'Andora',
         'AE' => 'Midawga Imaaraatka Carabta',
@@ -35,7 +38,7 @@ return [
         'BR' => 'Baraasiil',
         'BS' => 'Bahaamas',
         'BT' => 'Buutan',
-        'BV' => 'Buufet Island',
+        'BV' => 'Jasiiradda Bouvet',
         'BW' => 'Botuswaana',
         'BY' => 'Belarus',
         'BZ' => 'Beliis',

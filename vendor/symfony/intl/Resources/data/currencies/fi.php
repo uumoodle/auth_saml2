@@ -266,10 +266,6 @@ return [
             'CNH',
             'Kiinan juan (offshore)',
         ],
-        'CNX' => [
-            'CNX',
-            'Kiinan kansanpankin dollari',
-        ],
         'CNY' => [
             'CNY',
             'Kiinan juan',
@@ -1082,6 +1078,10 @@ return [
             'XCD',
             'Itä-Karibian dollari',
         ],
+        'XCG' => [
+            'Cg.',
+            'Karibian guldeni',
+        ],
         'XEU' => [
             'XEU',
             'Euroopan valuuttayksikkö (ECU)',
@@ -1157,6 +1157,10 @@ return [
         'ZWD' => [
             'ZWD',
             'Zimbabwen dollari (1980–2008)',
+        ],
+        'ZWG' => [
+            'ZWG',
+            'Zimbabwen kulta',
         ],
         'ZWL' => [
             'ZWL',

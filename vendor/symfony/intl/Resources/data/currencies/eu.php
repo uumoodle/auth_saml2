@@ -266,10 +266,6 @@ return [
             'CNH',
             'yuan txinatarra (itsasoz haraindikoa)',
         ],
-        'CNX' => [
-            'CNX',
-            'Txinako Herri Bankuaren dolarra',
-        ],
         'CNY' => [
             'CN¥',
             'yuan txinatarra',
@@ -1086,6 +1082,10 @@ return [
             'EC$',
             'dolar ekikaribearra',
         ],
+        'XCG' => [
+            'Cg.',
+            'florin karibetarra',
+        ],
         'XEU' => [
             'XEU',
             'Europako dibisa-unitatea',
@@ -1161,6 +1161,10 @@ return [
         'ZWD' => [
             'ZWD',
             'dolar zimbabwetarra (1980–2008)',
+        ],
+        'ZWG' => [
+            'ZWG',
+            'urre zimbabwetarra',
         ],
         'ZWL' => [
             'ZWL',

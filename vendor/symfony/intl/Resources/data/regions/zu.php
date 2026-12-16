@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'UserAssignedNames' => [
+        'XK' => 'i-Kosovo',
+    ],
     'Names' => [
         'AD' => 'i-Andorra',
         'AE' => 'i-United Arab Emirates',
@@ -97,7 +100,7 @@ return [
         'GW' => 'i-Guinea-Bissau',
         'GY' => 'i-Guyana',
         'HK' => 'i-Hong Kong SAR China',
-        'HM' => 'I-Heard & McDonald Island',
+        'HM' => 'i-Heard & McDonald Island',
         'HN' => 'i-Honduras',
         'HR' => 'i-Croatia',
         'HT' => 'i-Haiti',
@@ -233,7 +236,7 @@ return [
         'TZ' => 'i-Tanzania',
         'UA' => 'i-Ukraine',
         'UG' => 'i-Uganda',
-        'UM' => 'I-U.S. Outlying Islands',
+        'UM' => 'i-U.S. Outlying Islands',
         'US' => 'i-United States',
         'UY' => 'i-Uruguay',
         'UZ' => 'i-Uzbekistan',

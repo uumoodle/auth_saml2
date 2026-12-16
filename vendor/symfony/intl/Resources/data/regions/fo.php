@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'UserAssignedNames' => [
+        'XK' => 'Kosovo',
+    ],
     'Names' => [
         'AD' => 'Andorra',
         'AE' => 'Sameindu Emirríkini',
@@ -245,7 +248,7 @@ return [
         'VN' => 'Vjetnam',
         'VU' => 'Vanuatu',
         'WF' => 'Wallis- og Futunaoyggjar',
-        'WS' => 'Samoa',
+        'WS' => 'Sámoa',
         'YE' => 'Jemen',
         'YT' => 'Mayotte',
         'ZA' => 'Suðurafrika',

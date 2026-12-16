@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace SimpleSAML\Metadata;
 
+use Exception;
+use SimpleSAML\Assert\Assert;
 use SimpleSAML\Configuration;
+use SimpleSAML\Utils;
 
 /**
  * This class implements a metadata source which loads metadata from XML files.
@@ -37,16 +40,31 @@ class MetaDataStorageHandlerXML extends MetaDataStorageSource
     protected function __construct(array $config)
     {
         $src = $srcXml = null;
+        $context = [];
         if (array_key_exists('file', $config)) {
             // get the configuration
             $globalConfig = Configuration::getInstance();
             $src = $globalConfig->resolvePath($config['file']);
+            $srcXml = file_get_contents($src);
         } elseif (array_key_exists('url', $config)) {
             $src = $config['url'];
+            if (array_key_exists('context', $config)) {
+                Assert::isArray($config['context']);
+                $context = $config['context'];
+            }
+            $httpUtils = new Utils\HTTP();
+            $client = $httpUtils->createHttpClient($context);
+            $response = $client->request('GET', $src);
+
+            try {
+                $response->getHeaders();
+                $srcXml = $response->getContent();
+            } catch (ExceptionInterface $e) {
+            }
         } elseif (array_key_exists('xml', $config)) {
             $srcXml = $config['xml'];
         } else {
-            throw new \Exception("Missing one of 'file', 'url' and 'xml' in XML metadata source configuration.");
+            throw new Exception("Missing one of 'file', 'url' and 'xml' in XML metadata source configuration.");
         }
 
 
@@ -54,13 +72,12 @@ class MetaDataStorageHandlerXML extends MetaDataStorageSource
         $IdP20 = [];
         $AAD = [];
 
-        if (isset($src)) {
-            $entities = SAMLParser::parseDescriptorsFile($src);
-        } elseif (isset($srcXml)) {
-            $entities = SAMLParser::parseDescriptorsString($srcXml);
-        } else {
-            throw new \Exception("Neither source file path/URI nor string data provided");
+        // To prevent "type errors", check if we have a string to pass to SAMLParser at all.
+        if (!is_string($srcXml)) {
+            throw new Exception('Could not extract XML from metadata source.');
         }
+
+        $entities = SAMLParser::parseDescriptorsString($srcXml);
         foreach ($entities as $entityId => $entity) {
             $md = $entity->getMetadata20SP();
             if ($md !== null) {

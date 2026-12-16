@@ -266,10 +266,6 @@ return [
             'CNH',
             'kinesiske yuan (offshore)',
         ],
-        'CNX' => [
-            'CNX',
-            'Kinas folkebank dollar',
-        ],
         'CNY' => [
             'CNY',
             'kinesiske yuan',
@@ -1078,6 +1074,10 @@ return [
             'XCD',
             'østkaribiske dollar',
         ],
+        'XCG' => [
+            'Cg.',
+            'karibiske gylden',
+        ],
         'XEU' => [
             'XEU',
             'europeisk valutaenhet',
@@ -1153,6 +1153,10 @@ return [
         'ZWD' => [
             'ZWD',
             'zimbabwiske dollar (1980–2008)',
+        ],
+        'ZWG' => [
+            'ZWG',
+            'zimbabwiske gull',
         ],
         'ZWL' => [
             'ZWL',

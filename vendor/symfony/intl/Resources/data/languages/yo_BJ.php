@@ -3,6 +3,7 @@
 return [
     'Names' => [
         'agq' => 'Èdè Ágɛ̀ɛ̀mù',
+        'bal' => 'Èdè Belúshì',
         'bez' => 'Èdè Bɛ́nà',
         'chr' => 'Èdè Shɛ́rókiì',
         'cu' => 'Èdè Síláfííkì Ilé Ìjɔ́sìn',
@@ -35,6 +36,7 @@ return [
         'oc' => 'Èdè Ɔ̀kísítáànì',
         'om' => 'Òròmɔ́',
         'os' => 'Ɔshɛ́tíìkì',
+        'pms' => 'Èdè Pídímɔ̀ntísì',
         'prg' => 'Púrúshíànù',
         'pt' => 'Èdè Pɔtogí',
         'qu' => 'Kúɛ́ńjùà',

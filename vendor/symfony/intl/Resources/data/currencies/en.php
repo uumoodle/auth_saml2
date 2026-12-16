@@ -266,10 +266,6 @@ return [
             'CNH',
             'Chinese Yuan (offshore)',
         ],
-        'CNX' => [
-            'CNX',
-            'Chinese People’s Bank Dollar',
-        ],
         'CNY' => [
             'CN¥',
             'Chinese Yuan',
@@ -540,7 +536,7 @@ return [
         ],
         'KGS' => [
             'KGS',
-            'Kyrgystani Som',
+            'Kyrgyz Som',
         ],
         'KHR' => [
             'KHR',

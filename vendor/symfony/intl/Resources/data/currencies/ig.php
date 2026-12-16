@@ -144,7 +144,7 @@ return [
         ],
         'CVE' => [
             'CVE',
-            'Escudo Caboverdiano',
+            'Ego escudos Cape Verdean',
         ],
         'CZK' => [
             'CZK',
@@ -400,7 +400,7 @@ return [
         ],
         'NGN' => [
             '₦',
-            'Naịra',
+            'Nigerian Naira',
         ],
         'NIO' => [
             'NIO',
@@ -536,7 +536,7 @@ return [
         ],
         'TJS' => [
             'TJS',
-            'Who Somoni obodo Tajikistan',
+            'Ego Somoni obodo Tajikistan',
         ],
         'TMT' => [
             'TMT',
@@ -610,6 +610,10 @@ return [
             'EC$',
             'Ego Dollar obodo East Carribbean',
         ],
+        'XCG' => [
+            'Cg.',
+            'Ego Guilder Caribbean',
+        ],
         'XOF' => [
             'F CFA',
             'Ego CFA Franc obodo West Africa',
@@ -629,6 +633,10 @@ return [
         'ZMW' => [
             'ZMW',
             'Ego Kwacha Obodo Zambia',
+        ],
+        'ZWG' => [
+            'ZWG',
+            'Ego Ọlaọcha Zimbabwe',
         ],
     ],
 ];

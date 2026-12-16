@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'UserAssignedNames' => [
+        'XK' => 'Kōhoro',
+    ],
     'Names' => [
         'AD' => 'Anatōra',
         'AE' => 'Kotahitanga o ngā Whenua o Ārapi',
@@ -18,7 +21,7 @@ return [
         'AW' => 'Arūpa',
         'AX' => 'Motu Ōrana',
         'AZ' => 'Atepaihānia',
-        'BA' => 'Pōngia-Herekōwini',
+        'BA' => 'Pōngia & Herekōwini',
         'BB' => 'Papatohe',
         'BD' => 'Pākaratēhi',
         'BE' => 'Peretiama',
@@ -106,7 +109,7 @@ return [
         'IE' => 'Airani',
         'IL' => 'Iharaira',
         'IM' => 'Te Moutere Mana',
-        'IN' => 'Inia',
+        'IN' => 'Īnia',
         'IO' => 'Te Rohe o te Moana Īniana Piritihi',
         'IQ' => 'Irāka',
         'IR' => 'Irāna',

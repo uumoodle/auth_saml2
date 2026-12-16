@@ -10,13 +10,13 @@ return [
             '$',
             'US Dollar',
         ],
-        'VEF' => [
-            'VEF',
-            'Venezuelan Bolívar',
-        ],
         'VES' => [
             'VES',
-            'VEF',
+            'Venezuelan Bolivar',
+        ],
+        'XCG' => [
+            'Cg.',
+            'Caribbean Guilder',
         ],
     ],
 ];

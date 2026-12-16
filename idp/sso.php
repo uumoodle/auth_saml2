@@ -24,7 +24,7 @@
 
 
 require_once(__DIR__ . '/../../../config.php');
-require_once($CFG->dirroot.'/auth/saml2/setup.php');
+require_once($CFG->dirroot . '/auth/saml2/setup.php');
 
 require_login(null, false);
 $relaystate = optional_param('RelayState', '', PARAM_RAW);
@@ -53,22 +53,31 @@ foreach ($userfields as $field) {
 
 // Get data from input request.
 $id = $xpath->evaluate('normalize-space(/*/@ID)');
-$destination = htmlspecialchars($xpath->evaluate('normalize-space(/*/@AssertionConsumerServiceURL)'));
+$destinationraw = $xpath->evaluate('normalize-space(/*/@AssertionConsumerServiceURL)');
 $sp = $xpath->evaluate('normalize-space(/*/*[local-name() = "Issuer"])');
 
-// Confirm we know about this SP.
-$knownsps = [];
-foreach (explode(PHP_EOL, $saml2auth->config->moodleidpsplist) as $ksp) {
-    $ksp = trim($ksp);
-    if (empty($ksp)) {
-        continue;
-    }
-    $knownsps[] = $ksp;
+// Validate ID.
+if (!auth_saml2_is_valid_saml_id($id)) {
+    throw new saml2_exception('invalid_id_error', get_string('invalid_id_error', 'auth_saml2', $id));
 }
 
-if (!in_array($sp, $knownsps)) {
+// Confirm we know about this SP.
+$knownsps = auth_saml2_parse_idp_splist((string) $saml2auth->config->moodleidpsplist);
+
+if (!array_key_exists($sp, $knownsps)) {
     throw new saml2_exception('unknown_sp_error', get_string('moodleidpsplist_error', 'auth_saml2', $sp));
 }
+
+// The response is only ever sent to an ACS URL registered for this SP, never to an arbitrary URL from the request.
+if (empty($knownsps[$sp])) {
+    throw new saml2_exception(get_string('acs_not_registered_error', 'auth_saml2', $sp));
+}
+
+if (!auth_saml2_is_registered_acs($knownsps[$sp], $destinationraw)) {
+    throw new saml2_exception(get_string('acs_mismatch_error', 'auth_saml2'));
+}
+
+$destination = htmlspecialchars($destinationraw);
 
 // Get time in UTC.
 $datetime = new DateTime();
@@ -89,10 +98,12 @@ $session = 'session' . mt_rand(100000, 999999);
 // Construct attributes in XML.
 $attributexml = '';
 foreach ((array)$attributes as $name => $value) {
-    $attributexml .= '<saml:Attribute Name="' . $name .
-        '" NameFormat="urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified">' .
-        '<saml:AttributeValue>' . htmlspecialchars($value) . '</saml:AttributeValue>' .
-        '</saml:Attribute>' . "\n";
+    if (is_string($value)) {
+        $attributexml .= '<saml:Attribute Name="' . $name .
+                '" NameFormat="urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified">' .
+                '<saml:AttributeValue>' . htmlspecialchars($value) . '</saml:AttributeValue>' .
+                '</saml:Attribute>' . "\n";
+    }
 }
 $email = htmlspecialchars($USER->email);
 // Construct XML without signature.

@@ -266,10 +266,6 @@ return [
             'CNH',
             'renminbi tzinesu (extracontinentale)',
         ],
-        'CNX' => [
-            'CNX',
-            'dòllaru de sa Banca Popolare Tzinesa',
-        ],
         'CNY' => [
             'CN¥',
             'renminbi tzinesu',
@@ -1085,6 +1081,10 @@ return [
         'XCD' => [
             'EC$',
             'dòllaru de sos Caràibes orientales',
+        ],
+        'XCG' => [
+            'Cg.',
+            'fiorinu caraìbicu',
         ],
         'XEU' => [
             'XEU',

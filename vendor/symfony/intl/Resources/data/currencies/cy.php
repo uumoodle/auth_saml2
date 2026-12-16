@@ -242,10 +242,6 @@ return [
             'CNH',
             'Yuan Tsieina (ar y môr)',
         ],
-        'CNX' => [
-            'CNX',
-            'Doler Banc Pobl Tsieina',
-        ],
         'CNY' => [
             'CN¥',
             'Yuan Tsieina',
@@ -958,6 +954,10 @@ return [
             'EC$',
             'Doler Dwyrain y Caribî',
         ],
+        'XCG' => [
+            'Cg.',
+            'guilder Caribïaidd',
+        ],
         'XEU' => [
             'XEU',
             'Uned Arian Cyfred Ewropeaidd',
@@ -1005,6 +1005,10 @@ return [
         'ZWD' => [
             'ZWD',
             'Doler Zimbabwe (1980–2008)',
+        ],
+        'ZWG' => [
+            'ZWG',
+            'Zimbabwean Gold',
         ],
         'ZWL' => [
             'ZWL',

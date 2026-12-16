@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'UserAssignedNames' => [
+        'XK' => 'Kòsófò',
+    ],
     'Names' => [
         'AD' => 'Ààndórà',
         'AE' => 'Ẹmirate ti Awọn Arabu',
@@ -44,7 +47,7 @@ return [
         'CD' => 'Kóńgò – Kinshasa',
         'CF' => 'Àrin gùngun Áfíríkà',
         'CG' => 'Kóńgò – Brazaville',
-        'CH' => 'switiṣilandi',
+        'CH' => 'Súwísìlanìdì',
         'CI' => 'Kóútè forà',
         'CK' => 'Etíokun Kùúkù',
         'CL' => 'Ṣílè',
@@ -54,7 +57,7 @@ return [
         'CR' => 'Kuusita Ríkà',
         'CU' => 'Kúbà',
         'CV' => 'Etíokun Kápé féndè',
-        'CW' => 'Curaçao',
+        'CW' => 'Kírósáwù',
         'CX' => 'Erékùsù Christmas',
         'CY' => 'Kúrúsì',
         'CZ' => 'Ṣẹ́ẹ́kì',
@@ -207,7 +210,7 @@ return [
         'SL' => 'Siria looni',
         'SM' => 'Sani Marino',
         'SN' => 'Sẹnẹga',
-        'SO' => 'Somalia',
+        'SO' => 'Sòmálíà',
         'SR' => 'Surinami',
         'SS' => 'Gúúsù Sudan',
         'ST' => 'Sao tomi ati piriiṣipi',

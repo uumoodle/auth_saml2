@@ -43,9 +43,9 @@ final class form_regenerate_test extends \advanced_testcase {
         $regenerateform = new regenerate();
         self::assertFalse($regenerateform->is_cancelled());
         $formdata = $regenerateform->get_data();
-        require_once($CFG->dirroot.'/auth/saml2/locallib.php');
-        require_once($CFG->dirroot.'/auth/saml2/auth.php');
-        require_once($CFG->dirroot.'/auth/saml2/setuplib.php');
+        require_once($CFG->dirroot . '/auth/saml2/locallib.php');
+        require_once($CFG->dirroot . '/auth/saml2/auth.php');
+        require_once($CFG->dirroot . '/auth/saml2/setuplib.php');
         auth_saml2_process_regenerate_form($formdata);
         self::assertSame('AU', $formdata->countryname);
         self::assertSame('moodle', $formdata->stateorprovincename);
@@ -62,7 +62,7 @@ final class form_regenerate_test extends \advanced_testcase {
         $logmanger = get_log_manager();
         $readers = $logmanger->get_readers('\core\log\reader');
         $reader = reset($readers);
-        $eventarray = $reader->get_events_select("eventname = ?", ['\auth_saml2\event\cert_regenerated'], 'id ASC', 0, 0);
+        $eventarray = $reader->get_events_select("eventname = ?", ['\auth_saml2\event\cert_regenerated'], '', 0, 0);
         self::assertEquals(1, count($eventarray));
 
         $event = reset($eventarray);

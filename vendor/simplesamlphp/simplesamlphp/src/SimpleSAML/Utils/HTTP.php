@@ -108,11 +108,14 @@ class HTTP
      */
     private function getServerHost(): string
     {
+        $current = null;
         if (array_key_exists('HTTP_HOST', $_SERVER)) {
             $current = $_SERVER['HTTP_HOST'];
         } elseif (array_key_exists('SERVER_NAME', $_SERVER)) {
             $current = $_SERVER['SERVER_NAME'];
-        } else {
+        }
+
+        if (is_null($current)) {
             // almost certainly not what you want, but...
             $current = 'localhost';
         }
@@ -137,18 +140,71 @@ class HTTP
      */
     public function getServerHTTPS(): bool
     {
-        if (!array_key_exists('HTTPS', $_SERVER)) {
-            // not an https-request
+        // When $_SERVER['HTTPS'] is set — by a web server that terminates
+        // TLS itself — it is the authoritative signal. Preserve the
+        // existing three-case interpretation exactly, so an admin's
+        // explicit 'off' (IIS convention) still wins.
+        if (array_key_exists('HTTPS', $_SERVER)) {
+            if ($_SERVER['HTTPS'] === 'off') {
+                return false;
+            }
+            return !empty($_SERVER['HTTPS']);
+        }
+
+        // $_SERVER['HTTPS'] is COMPLETELY ABSENT. This is the typical
+        // php-fpm case behind a TLS-terminating reverse proxy: nginx's
+        // stock fastcgi_params line `fastcgi_param HTTPS $https
+        // if_not_empty;` only sends the param when $https itself is
+        // non-empty, which only happens when nginx terminates TLS.
+        //
+        // Fall back to the admin-set baseurlpath. We trust it only when:
+        //   (a) it is a full URL starting with https://, AND
+        //   (b) its host exactly matches the current request's host.
+        //
+        // (a) restricts to deployments where the admin has explicitly
+        // declared an HTTPS deployment scheme (the maintainer-prescribed
+        // form for reverse-proxy setups, e.g. as in
+        // github.com/simplesamlphp/simplesamlphp/pull/795).
+        //
+        // (b) prevents a multi-host SimpleSAMLphp installation from
+        // over-promoting unrelated requests to HTTPS just because some
+        // virtual host the library knows about is configured for HTTPS.
+        //
+        // No client-controlled header is read at any point.
+        $cfg = Configuration::getInstance();
+        $baseURL = $cfg->getOptionalString('baseurlpath', null);
+        if (
+            $baseURL !== null
+            && preg_match('#^https://([^/:]+)(?::([0-9]+))?#', $baseURL, $matches)
+        ) {
+            $configuredHost = strtolower($matches[1]);
+            $currentHost = strtolower($this->getServerHost());
+            if ($configuredHost === $currentHost) {
+                Logger::debug(
+                    "getServerHTTPS(): no \$_SERVER['HTTPS']; treating the request as HTTPS "
+                    . "because the 'baseurlpath' host '" . $configuredHost
+                    . "' matches the current host.",
+                );
+
+                return true;
+            }
+
+            Logger::debug(
+                "getServerHTTPS(): no \$_SERVER['HTTPS']; not treating the request as HTTPS "
+                . "because the 'baseurlpath' host '" . $configuredHost
+                . "' does not match the current host '" . $currentHost . "'.",
+            );
+
             return false;
         }
 
-        if ($_SERVER['HTTPS'] === 'off') {
-            // IIS with HTTPS off
-            return false;
-        }
+        Logger::debug(
+            "getServerHTTPS(): no \$_SERVER['HTTPS'] and 'baseurlpath' is not a full https:// "
+            . "URL, so the request is not treated as HTTPS. If TLS is terminated at an upstream "
+            . "proxy, set 'baseurlpath' (or 'application.baseURL') to your full https:// URL.",
+        );
 
-        // otherwise, HTTPS will be non-empty
-        return !empty($_SERVER['HTTPS']);
+        return false;
     }
 
 
@@ -196,10 +252,7 @@ class HTTP
 
 
     /**
-     * This function redirects the user to the specified address.
-     *
-     * This function will use the "HTTP 303 See Other" redirection if the current request used the POST method and the
-     * HTTP version is 1.1. Otherwise, a "HTTP 302 Found" redirection will be used.
+     * This function redirects the user to the specified address using the "HTTP 303 See Other" redirection.
      *
      * The function will also generate a simple web page with a clickable link to the target page.
      *
@@ -357,7 +410,7 @@ class HTTP
      * Check if a URL is valid and is in our list of allowed URLs.
      *
      * @param string $url The URL to check.
-     * @param string[] $trustedSites An optional white list of domains. If none specified, the 'trusted.url.domains'
+     * @param string[]|null $trustedSites An optional white list of domains. If none specified, the 'trusted.url.domains'
      * configuration directive will be used.
      *
      * @return string The normalized URL itself if it is allowed. An empty string if the $url parameter is empty as
@@ -611,7 +664,7 @@ class HTTP
             return '/';
         }
         // get the name of the current script
-        $path = explode('/', $_SERVER['SCRIPT_FILENAME']);
+        $path = explode(DIRECTORY_SEPARATOR, $_SERVER['SCRIPT_FILENAME']);
         $script = array_pop($path);
 
         // get the portion of the URI up to the script, i.e.: /simplesaml/some/directory/script.php
@@ -619,7 +672,7 @@ class HTTP
             return '/';
         }
         $uri_s = explode('/', $matches[0]);
-        $file_s = explode('/', $_SERVER['SCRIPT_FILENAME']);
+        $file_s = explode(DIRECTORY_SEPARATOR, $_SERVER['SCRIPT_FILENAME']);
 
         // compare both arrays from the end, popping elements matching out of them
         while ($uri_s[count($uri_s) - 1] === $file_s[count($file_s) - 1]) {
@@ -1005,7 +1058,7 @@ class HTTP
      * - The rest: Relative to the base path.
      *
      * @param string $url The relative URL.
-     * @param string $base The base URL. Defaults to the base URL of this installation of SimpleSAMLphp.
+     * @param string|null $base The base URL. Defaults to the base URL of this installation of SimpleSAMLphp.
      *
      * @return string An absolute URL for the given relative URL.
      * @throws \InvalidArgumentException If the base URL cannot be parsed into a valid URL, or the given parameters
@@ -1078,8 +1131,8 @@ class HTTP
      * Set a cookie.
      *
      * @param string      $name The name of the cookie.
-     * @param string|NULL $value The value of the cookie. Set to NULL to delete the cookie.
-     * @param array|NULL  $params Cookie parameters.
+     * @param string|null $value The value of the cookie. Set to NULL to delete the cookie.
+     * @param array|null  $params Cookie parameters.
      * @param bool        $throw Whether to throw exception if setcookie() fails.
      *
      * @throws \InvalidArgumentException If any parameter has an incorrect type.
@@ -1106,15 +1159,15 @@ class HTTP
             $params = $default_params;
         }
 
-        // Do not set secure cookie if not on HTTPS
-        if ($params['secure'] && !$this->isHTTPS()) {
+        // Do not set secure cookie if not on HTTPS or localhost
+        if ($params['secure'] && !$this->isSecureCookieAllowed()) {
             if ($throw) {
                 throw new Error\CannotSetCookie(
-                    'Setting secure cookie on plain HTTP is not allowed.',
+                    'Setting secure cookie on plain HTTP (except on localhost) is not allowed.',
                     Error\CannotSetCookie::SECURE_COOKIE,
                 );
             }
-            Logger::warning('Error setting cookie: setting secure cookie on plain HTTP is not allowed.');
+            Logger::warning('Error setting cookie: setting secure cookie on plain HTTP (except on localhost) is not allowed.');
             return;
         }
 
@@ -1168,6 +1221,17 @@ class HTTP
             }
             Logger::warning('Error setting cookie: headers already sent.');
         }
+    }
+
+
+    /**
+     * Check if "Secure" attribute on cookies is supported
+     *
+     * @return boolean True "Secure" attribute can be set, false otherwise.
+     */
+    public function isSecureCookieAllowed(): bool
+    {
+        return $this->isHTTPS() || in_array($this->getSelfHost(), ['localhost', '127.0.0.1', '::1'], true);
     }
 
 

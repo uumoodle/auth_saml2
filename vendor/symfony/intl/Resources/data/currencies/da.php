@@ -199,7 +199,7 @@ return [
             'belizisk dollar',
         ],
         'CAD' => [
-            'CA$',
+            'CAD',
             'canadisk dollar',
         ],
         'CDF' => [
@@ -923,7 +923,7 @@ return [
             'ugandisk shilling',
         ],
         'USD' => [
-            'US$',
+            'USD',
             'amerikansk dollar',
         ],
         'USN' => [
@@ -977,6 +977,10 @@ return [
         'XCD' => [
             'EC$',
             'østkaribisk dollar',
+        ],
+        'XCG' => [
+            'Cg.',
+            'caribiske gylden',
         ],
         'XEU' => [
             'XEU',
@@ -1049,6 +1053,10 @@ return [
         'ZWD' => [
             'ZWD',
             'Zimbabwisk dollar (1980–2008)',
+        ],
+        'ZWG' => [
+            'ZWG',
+            'Zimbabwe Gold',
         ],
         'ZWL' => [
             'ZWL',
