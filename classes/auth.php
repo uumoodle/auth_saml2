@@ -1149,7 +1149,7 @@ class auth extends \auth_plugin_base {
                 }
             }
             // End UU hack.
-    
+
             return $attributes[$this->config->field_map_email][0];
         }
 
