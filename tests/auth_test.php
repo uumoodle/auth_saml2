@@ -1413,6 +1413,30 @@ final class auth_test extends \advanced_testcase {
         $this->assertEquals('test@test.com', $auth->get_email_from_attributes(['email' => ['test@test.com', 'test2@test.com']]));
     }
 
+    /**
+     * UU email selection prefers student and staff production addresses over acceptance addresses.
+     */
+    public function test_get_primary_uu_email_from_attributes(): void {
+        set_config('field_map_email', 'email', 'auth_saml2');
+        $auth = get_auth_plugin('saml2');
+
+        $this->assertEquals('student@students.uu.nl', $auth->get_email_from_attributes(['email' => [
+            'other@example.com', 'staff@uu.nl', 'student@students.uu.nl',
+        ]]));
+        $this->assertEquals('staff@uu.nl', $auth->get_email_from_attributes(['email' => [
+            'other@example.com', 'student@acc.students.uu.nl', 'staff@uu.nl',
+        ]]));
+        $this->assertEquals('student@acc.students.uu.nl', $auth->get_email_from_attributes(['email' => [
+            'other@example.com', 'staff@acc.uu.nl', 'student@acc.students.uu.nl',
+        ]]));
+        $this->assertEquals('staff@acc.uu.nl', $auth->get_email_from_attributes(['email' => [
+            'other@example.com', 'staff@acc.uu.nl',
+        ]]));
+        $this->assertEquals('other@example.com', $auth->get_email_from_attributes(['email' => [
+            'other@example.com', 'another@example.com',
+        ]]));
+    }
+
     public function test_is_email_taken(): void {
         $auth = get_auth_plugin('saml2');
         $user = $this->getDataGenerator()->create_user();
